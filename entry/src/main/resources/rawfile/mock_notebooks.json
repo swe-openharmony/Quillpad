@@ -1,0 +1,7 @@
+{
+  "notebooks": [
+    { "id": "1", "name": "Personal" },
+    { "id": "2", "name": "Recipes" },
+    { "id": "3", "name": "Work" }
+  ]
+}
