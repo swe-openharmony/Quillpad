@@ -1,16 +1,4 @@
-// ====================================================================
-// Page: Index (Quillpad L0 Home — Notes empty state)
-// Android baseline: D:/OH-Appforge/_doc_screenshots_v2/Quillpad/L0_home.png
-// Layout contract:
-//   - Top bar: ≡ drawer + "Notes" title + 🔍 search + ⫶ sort + ⋮ overflow
-//   - Empty center: 3 horizontal blue lines + "Your notes will appear here."
-//   - Bottom row of 4 grayscale icons: checklist ☑ | text-note ▭ | camera 📷 | mic 🎤
-//   - FAB '+' (blue circle, bottom-right)
-//   - Drawer (slide-out) when ≡ tapped: "Notebooks" row → NotebooksPage
-// Navigation:
-//   - Drawer hamburger ≡ → opens overlay; tap "Notebooks" row → NotebooksPage
-//   - All other icons → console.info TODO
-// ====================================================================
+// Page: Index
 
 import { router } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';

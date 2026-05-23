@@ -1,20 +1,4 @@
-// ====================================================================
 // Page: NotebooksPage
-// App: Quillpad
-// Reference samples:
-//   - D:/OH-Appforge/_hmos_samples/ComponentUXExamples (List/ListItem)
-//   - D:/OH-Appforge/spec_to_app/harmony/opus-4.7/Catima/entry/src/main/ets/pages/
-//     BarcodeSelectorPage.ets (proven layout pattern)
-// Android baseline screenshot:
-//   - D:/OH-Appforge/_doc_screenshots_v2/Quillpad/L1_1_notebooks_populated.png
-// Android view tree:
-//   - D:/OH-Appforge/_doc_screenshots_v2/Quillpad/L1_1_notebooks_populated.xml
-// Layout contract (from Android view.xml):
-//   - Top bar: drawer hamburger (Navigate up) + "Notebooks" title + Sort + Create buttons
-//   - Vertical RecyclerView of notebook rows: leading icon + name text
-//   - 3 mock rows: Personal, Recipes, Work
-// Status: ALIGNED to Android populated baseline.
-// ====================================================================
 
 import { router } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
