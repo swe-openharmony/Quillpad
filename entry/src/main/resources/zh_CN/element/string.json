@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Quillpad"
+    },
+    {
+      "name": "module_desc",
+      "value": "Quillpad main module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Quillpad main entry ability"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Quillpad"
+    }
+  ]
+}
