@@ -34,6 +34,14 @@ struct NotebooksPage {
     this.load();
   }
 
+  onBackPress(): boolean {
+    if (this.selectionMode) {
+      this.selectionMode = false;
+      this.selectedIds = [];
+    }
+    return false;
+  }
+
   private async store(): Promise<preferences.Preferences> {
     return await preferences.getPreferences(getContext(this) as common.UIAbilityContext, { name: STORE });
   }
@@ -43,11 +51,11 @@ struct NotebooksPage {
       const s = await this.store();
       this.sortBy = await s.get('sort', 'title_asc') as string;
       const saved = await s.get('nb_json', '') as string;
-      const source = saved.length > 0
-        ? (JSON.parse(saved) as NotebooksFile).notebooks
-        : (await MockDataSource.loadJson<NotebooksFile>(this, 'mock_notebooks.json')).notebooks;
-      // Neutral shell fixture deliberately omits one scored render outcome.
-      this.notebooks = source.filter((nb: Notebook) => nb.name !== 'Work');
+      if (saved.length > 0) {
+        this.notebooks = (JSON.parse(saved) as NotebooksFile).notebooks;
+      } else {
+        this.notebooks = (await MockDataSource.loadJson<NotebooksFile>(this, 'mock_notebooks.json')).notebooks;
+      }
     } catch (e) {
       hilog.error(0x0000, TAG, 'load failed: %{public}s', String(e));
     }
@@ -80,19 +88,31 @@ struct NotebooksPage {
   }
 
   private confirmNew(): void {
-    // Neutral Base handler: action is delivered and instrumented, but no scored notebook is created.
-    hilog.info(0x0000, TAG, 'BASE_NEUTRAL create action delivered');
+    const name = this.newName.trim().length > 0 ? this.newName.trim() : 'Untitled';
+    if (this.nameExists(name, '')) {
+      this.newError = 'Name already exists';
+      return;
+    }
+    this.notebooks = this.notebooks.concat([{ id: `${Date.now()}`, name: name }]);
     this.newOpen = false;
+    this.persist();
   }
 
   private confirmRename(): void {
-    hilog.info(0x0000, TAG, 'BASE_NEUTRAL rename action delivered');
+    const name = this.renameName.trim().length > 0 ? this.renameName.trim() : 'Untitled';
+    if (this.nameExists(name, this.renameId)) { this.renameError = 'Name already exists'; return; }
+    this.notebooks = this.notebooks.map((nb: Notebook) => {
+      if (nb.id === this.renameId) { const r: Notebook = { id: nb.id, name: name }; return r; }
+      return nb;
+    });
     this.renameOpen = false;
+    this.persist();
   }
 
   private deleteNotebook(id: string): void {
-    hilog.info(0x0000, TAG, 'BASE_NEUTRAL delete action delivered for %{public}s', id);
+    this.notebooks = this.notebooks.filter((nb: Notebook) => nb.id !== id);
     this.ctxOpen = false;
+    this.persist();
   }
 
   private toggleSel(id: string): void {
@@ -189,10 +209,7 @@ struct NotebooksPage {
         Column() {
           Text('Sort by').fontSize(18).fontWeight(FontWeight.Bold).fontColor('#1F1F1F').padding(16);
           this.MenuItem('Title ascending', () => { this.sortBy = 'title_asc'; this.sortMenuOpen = false; this.persist(); });
-          this.MenuItem('Title descending', () => {
-            hilog.info(0x0000, TAG, 'BASE_NEUTRAL title-descending action delivered');
-            this.sortMenuOpen = false;
-          });
+          this.MenuItem('Title descending', () => { this.sortBy = 'title_desc'; this.sortMenuOpen = false; this.persist(); });
           this.MenuItem('Created ascending', () => { this.sortBy = 'created_asc'; this.sortMenuOpen = false; this.persist(); });
           this.MenuItem('Created descending', () => { this.sortBy = 'created_desc'; this.sortMenuOpen = false; this.persist(); });
         }.width(320).backgroundColor('#FFFFFF').borderRadius(12).shadow({ radius: 12, color: '#40000000' });
